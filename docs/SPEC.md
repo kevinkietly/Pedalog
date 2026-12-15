@@ -1,6 +1,6 @@
 # Pedalog: Specification
 
-Status: milestone 1 (project setup). Sections marked **Open** need a decision before the milestone that uses them.
+Status: milestone 2 (Bikes and Rides REST API). Sections marked **Open** need a decision before the milestone that uses them.
 
 ## 1. Problem
 
@@ -63,8 +63,9 @@ Each request goes controller → service → repository. Controllers only map HT
 - Entities `Bike` and `Ride` with a `@ManyToOne` from ride to bike.
 - Bean Validation on request DTOs: `@NotBlank` names, `@Positive` distance and time, `@PositiveOrZero` elevation, `@PastOrPresent` ride date, `@NotNull` bike id.
 - A `@RestControllerAdvice` turns validation errors into `400` and unknown ids into `404`, both as RFC 9457 problem details.
-- Deleting a bike that still has rides: **Open**, see 9.3.
-- A few synthetic bikes and rides are seeded for the demo (local profile only).
+- Deleting a bike that still has rides returns `409 Conflict` as a problem detail (decided, see 9.3).
+- Ride units: `distanceKm` (up to two decimals), `movingTimeMinutes` (whole minutes), `elevationGainM` (whole metres). Ride responses also carry `bikeId` and `bikeName`.
+- A few synthetic bikes and rides are seeded for the demo under the `local` profile, which is the default when no profile is set. Tests run under the `test` profile with an empty database.
 
 ### 5.2 Weekly stats (milestone 3, Kevin hand-writes)
 
@@ -125,7 +126,7 @@ Each request goes controller → service → repository. Controllers only map HT
 | `POST` | `/api/bikes` | Create a bike (validated) |
 | `GET` | `/api/bikes/{id}` | Get one bike |
 | `PUT` | `/api/bikes/{id}` | Update a bike |
-| `DELETE` | `/api/bikes/{id}` | Delete a bike *(rule for bikes with rides: see 9.3)* |
+| `DELETE` | `/api/bikes/{id}` | Delete a bike (`409` while it has rides, see 9.3) |
 | `GET` | `/api/rides` | List rides, newest first |
 | `POST` | `/api/rides` | Create a ride (validated) |
 | `GET` | `/api/rides/{id}` | Get one ride |
@@ -155,8 +156,8 @@ Validation errors return `400` and unknown ids return `404`, both as problem det
 
 Nine milestones, one branch and pull request each, merged with CI green (from milestone 7 on, CI runs on every PR; before that, both test suites pass locally before merge). The **minimum version** is milestones 1 to 5 plus 9 (about 15 h); the full version adds 6 to 8 (about 21.5 h).
 
-1. **Project setup.** Spec, repo, `api/` and `web/` generated, dev proxy, README skeleton, `.gitignore`. *(this milestone, 1.5 h)*
-2. Bikes and Rides REST API: entities, repositories, services, DTOs, validation, problem-detail errors, synthetic seed data, tests. *(3 h)*
+1. Project setup. Spec, repo, `api/` and `web/` generated, dev proxy, README skeleton, `.gitignore`. *(done, 1.5 h)*
+2. **Bikes and Rides REST API**: entities, repositories, services, DTOs, validation, problem-detail errors, synthetic seed data, tests. *(this milestone, 3 h)*
 3. Weekly stats endpoint and back-end tests: Kevin writes `StatsController` and `StatsService`; JUnit/Mockito, `@WebMvcTest` and `@DataJpaTest` tests. *(3 h)*
 4. Angular shell, API services, ride list and detail pages with loading and error states. *(3 h)*
 5. Ride form, stats page and component tests: Kevin writes `RideFormComponent`. *(3 h)*
@@ -197,12 +198,14 @@ Bump patch versions freely; move to a new Spring Boot or Angular minor only in i
 
 - Dev-time CORS vs proxy: **Decided** (milestone 1), Angular dev proxy (`web/proxy.conf.json`) forwards `/api` and `/actuator` to port 8080, matching ReminderEngine's one-origin setup. In Docker, nginx proxies `/api` to the API container.
 - Week start day: **Open** (milestone 3). Proposal: the API accepts any `weekStart` date and counts seven days from it; the UI's week picker always sends a Monday.
-- Units: **Open** (milestone 2). Proposal: kilometres and metres only, moving time stored as whole minutes (or seconds, if Kevin prefers), no unit switching.
+- Units: **Decided** (milestone 2): kilometres and metres only, moving time as whole minutes, no unit switching.
 - Claude model for summaries: **Open** (milestone 8). Proposal: the current Haiku model, with a low `max_tokens` cap.
-- Seed data: **Open** (milestone 2). Proposal: seed only under the default local profile, never under `docker` or in tests.
+- Seed data: **Decided** (milestone 2): seed only under the `local` profile (the default), never under `docker` or in tests.
 
-### 9.3 Deleting a bike with rides (decide in milestone 2)
+### 9.3 Deleting a bike with rides
 
-- **Block it** *(leaning)*: return `409 Conflict` while the bike has rides. Simplest, and no ride ever loses its bike.
+**Decided** (Dec 15, 2026, milestone 2): block it.
+
+- **Block it** *(chosen)*: return `409 Conflict` while the bike has rides. Simplest, and no ride ever loses its bike.
 - **Cascade**: delete the bike's rides too. Easy to do by accident and loses history.
 - **Soft delete or "retired" flag**: keep the bike for old rides but hide it from the dropdown. Closest to real use, more work; a good later upgrade.
