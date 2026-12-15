@@ -4,7 +4,7 @@ A small cycling ride log. Riders record their bikes and rides and see weekly tot
 
 Pedalog is a portfolio project for learning Angular and Spring Boot, built in small, tested milestones with Claude Code as a coding assistant. All data in this repository is synthetic.
 
-> Status: milestone 1 of 9 (project setup). See [docs/SPEC.md](docs/SPEC.md) for the full specification and milestone plan.
+> Status: milestone 2 of 9 (Bikes and Rides REST API). See [docs/SPEC.md](docs/SPEC.md) for the full specification and milestone plan.
 
 ## Stack
 
@@ -24,7 +24,7 @@ Maven comes with the project through the wrapper (`./mvnw`), so it does not need
 
 ## Run locally
 
-Start the API (port 8080):
+Start the API (port 8080). With no profile set it runs as `local`: in-memory H2 seeded with a few synthetic bikes and rides.
 
 ```bash
 cd api
@@ -59,8 +59,8 @@ docs/   Specification and milestone plan
 
 ## Roadmap
 
-1. Project setup *(this milestone)*
-2. Bikes and Rides REST API
+1. Project setup
+2. Bikes and Rides REST API *(this milestone)*
 3. Weekly stats endpoint and back-end tests
 4. Angular shell, ride list and detail pages
 5. Ride form, stats page and component tests
