@@ -1,0 +1,19 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Environment and secrets (never commit API keys)
+.env
+.env.*
+!.env.example
+
+# API (Maven)
+api/target/
+api/.mvn/wrapper/maven-wrapper.jar
+
+# Logs
+*.log
