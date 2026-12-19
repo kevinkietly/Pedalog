@@ -21,4 +21,13 @@ describe('App', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Pedalog');
   });
+
+  it('links to the rides and stats pages', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const hrefs = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('nav a')).map(
+      (a) => a.getAttribute('href'),
+    );
+    expect(hrefs).toEqual(['/rides', '/stats']);
+  });
 });
