@@ -1,6 +1,6 @@
 # Pedalog: Specification
 
-Status: milestone 2 (Bikes and Rides REST API). Sections marked **Open** need a decision before the milestone that uses them.
+Status: milestone 3 (weekly stats endpoint). Sections marked **Open** need a decision before the milestone that uses them.
 
 ## 1. Problem
 
@@ -157,8 +157,8 @@ Validation errors return `400` and unknown ids return `404`, both as problem det
 Nine milestones, one branch and pull request each, merged with CI green (from milestone 7 on, CI runs on every PR; before that, both test suites pass locally before merge). The **minimum version** is milestones 1 to 5 plus 9 (about 15 h); the full version adds 6 to 8 (about 21.5 h).
 
 1. Project setup. Spec, repo, `api/` and `web/` generated, dev proxy, README skeleton, `.gitignore`. *(done, 1.5 h)*
-2. **Bikes and Rides REST API**: entities, repositories, services, DTOs, validation, problem-detail errors, synthetic seed data, tests. *(this milestone, 3 h)*
-3. Weekly stats endpoint and back-end tests: Kevin writes `StatsController` and `StatsService`; JUnit/Mockito, `@WebMvcTest` and `@DataJpaTest` tests. *(3 h)*
+2. Bikes and Rides REST API: entities, repositories, services, DTOs, validation, problem-detail errors, synthetic seed data, tests. *(done, 3 h)*
+3. **Weekly stats endpoint and back-end tests**: Kevin writes `StatsController` and `StatsService`; JUnit/Mockito, `@WebMvcTest` and `@DataJpaTest` tests. *(this milestone, 3 h)*
 4. Angular shell, API services, ride list and detail pages with loading and error states. *(3 h)*
 5. Ride form, stats page and component tests: Kevin writes `RideFormComponent`. *(3 h)*
 6. PostgreSQL profile, Dockerfiles and Docker Compose. *(2 h, extra)*
@@ -197,7 +197,7 @@ Bump patch versions freely; move to a new Spring Boot or Angular minor only in i
 ### 9.2 Other
 
 - Dev-time CORS vs proxy: **Decided** (milestone 1), Angular dev proxy (`web/proxy.conf.json`) forwards `/api` and `/actuator` to port 8080, matching ReminderEngine's one-origin setup. In Docker, nginx proxies `/api` to the API container.
-- Week start day: **Open** (milestone 3). Proposal: the API accepts any `weekStart` date and counts seven days from it; the UI's week picker always sends a Monday.
+- Week start day: **Decided** (Dec 15, 2026, milestone 3): the API accepts any `weekStart` date and counts seven days from it, both ends included; the UI's week picker always sends a Monday.
 - Units: **Decided** (milestone 2): kilometres and metres only, moving time as whole minutes, no unit switching.
 - Claude model for summaries: **Open** (milestone 8). Proposal: the current Haiku model, with a low `max_tokens` cap.
 - Seed data: **Decided** (milestone 2): seed only under the `local` profile (the default), never under `docker` or in tests.

@@ -4,7 +4,7 @@ A small cycling ride log. Riders record their bikes and rides and see weekly tot
 
 Pedalog is a portfolio project for learning Angular and Spring Boot, built in small, tested milestones with Claude Code as a coding assistant. All data in this repository is synthetic.
 
-> Status: milestone 2 of 9 (Bikes and Rides REST API). See [docs/SPEC.md](docs/SPEC.md) for the full specification and milestone plan.
+> Status: milestone 3 of 9 (weekly stats endpoint). See [docs/SPEC.md](docs/SPEC.md) for the full specification and milestone plan.
 
 ## Stack
 

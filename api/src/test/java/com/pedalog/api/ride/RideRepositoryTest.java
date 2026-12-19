@@ -79,4 +79,33 @@ class RideRepositoryTest {
 
         assertThat(saved.getDistanceKm()).isEqualByComparingTo("42.75");
     }
+
+    @Test
+    void findByDateBetweenIncludesBothEndDaysWithBikesLoaded() {
+        Bike bike = persistBike("Synthetic Road Bike");
+        LocalDate monday = LocalDate.of(2026, 12, 14);
+        persistRide(monday.minusDays(1), "day before", bike);
+        persistRide(monday, "first day", bike);
+        persistRide(monday.plusDays(3), "midweek", bike);
+        persistRide(monday.plusDays(6), "last day", bike);
+        persistRide(monday.plusDays(7), "day after", bike);
+        entityManager.flush();
+        entityManager.clear();
+
+        List<Ride> rides = rideRepository.findByDateBetween(monday, monday.plusDays(6));
+
+        assertThat(rides).extracting(Ride::getNotes)
+                .containsExactlyInAnyOrder("first day", "midweek", "last day");
+        assertThat(entityManager.getEntityManager().getEntityManagerFactory().getPersistenceUnitUtil()
+                .isLoaded(rides.getFirst(), "bike")).isTrue();
+    }
+
+    @Test
+    void findByDateBetweenReturnsAnEmptyListForAWeekWithNoRides() {
+        Bike bike = persistBike("Synthetic Road Bike");
+        persistRide(LocalDate.of(2026, 12, 1), null, bike);
+
+        assertThat(rideRepository.findByDateBetween(LocalDate.of(2026, 12, 14), LocalDate.of(2026, 12, 20)))
+                .isEmpty();
+    }
 }
