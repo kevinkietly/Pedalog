@@ -6,11 +6,13 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.pedalog.api.ride.*;
+import com.pedalog.api.ride.Ride;
+import com.pedalog.api.ride.RideRepository;
 import com.pedalog.api.stats.WeeklyStatsResponse.BikeDistance;
 import com.pedalog.api.stats.WeeklyStatsResponse.LongestRide;
 
@@ -34,7 +36,7 @@ public class StatsService {
         var totalMovingTimeMinutes = 0;
         var totalElevationM = 0;
         LongestRide longestRideSoFar = null;
-        HashMap<Long, BikeDistance> distanceByBike = new HashMap<>();
+        Map<Long, BikeDistance> distanceByBike = new HashMap<>();
         for (Ride ride : rides) {
             var rideId = ride.getId();
             var rideDate = ride.getDate();
@@ -46,26 +48,32 @@ public class StatsService {
             totalMovingTimeMinutes += ride.getMovingTimeMinutes();
             totalElevationM += ride.getElevationGainM();
 
-            if (longestRideSoFar == null) {
-                longestRideSoFar = new WeeklyStatsResponse.LongestRide(rideId, rideDate, rideDistanceKm);
-            } else if (rideDistanceKm.compareTo(longestRideSoFar.distanceKm()) > 0) {
-                longestRideSoFar = new WeeklyStatsResponse.LongestRide(rideId, rideDate, rideDistanceKm);
+            if (longestRideSoFar == null || rideDistanceKm.compareTo(longestRideSoFar.distanceKm()) > 0) {
+                longestRideSoFar = new LongestRide(rideId, rideDate, rideDistanceKm);
             }
 
             if (!distanceByBike.containsKey(bikeId)) {
-                distanceByBike.put(bikeId, new WeeklyStatsResponse.BikeDistance(bikeId, bikeName, rideDistanceKm));
+                distanceByBike.put(
+                    bikeId, 
+                    new BikeDistance(bikeId, bikeName, rideDistanceKm));
             } else {
-                distanceByBike.put(bikeId, new WeeklyStatsResponse.BikeDistance(bikeId, bikeName, distanceByBike.get(bikeId).distanceKm().add(rideDistanceKm)));
+                distanceByBike.put(
+                    bikeId, 
+                    new BikeDistance(bikeId, bikeName, distanceByBike.get(bikeId).distanceKm().add(rideDistanceKm)));
             }
         }
         var rideCount = rides.size();
         List<BikeDistance> bikeDistances = new ArrayList<>(distanceByBike.values());
-        bikeDistances.sort(new Comparator<BikeDistance>() {
-            public int compare(BikeDistance a, BikeDistance b) {
-                return b.distanceKm().compareTo(a.distanceKm());
-            }
-        });
+        bikeDistances.sort((a, b) -> b.distanceKm().compareTo(a.distanceKm()));
 
-        return new WeeklyStatsResponse(weekStart, weekEnd, totalDistanceKm, totalMovingTimeMinutes, totalElevationM, rideCount, longestRideSoFar, bikeDistances);
+        return new WeeklyStatsResponse(
+            weekStart, 
+            weekEnd, 
+            totalDistanceKm, 
+            totalMovingTimeMinutes, 
+            totalElevationM, 
+            rideCount, 
+            longestRideSoFar, 
+            bikeDistances);
     }
 }
