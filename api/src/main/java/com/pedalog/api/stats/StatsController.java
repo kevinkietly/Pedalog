@@ -1,15 +1,24 @@
 package com.pedalog.api.stats;
 
-// TODO(Kevin): milestone 3. You write this class. StatsControllerTest says what it must do.
-//
-//  1. Make it a REST controller for GET /api/stats/weekly?weekStart=YYYY-MM-DD
-//     (compare RideController).
-//  2. Take StatsService through constructor injection.
-//  3. Read weekStart as a LocalDate request parameter and hand it to the service. Keep the
-//     controller thin: no arithmetic here.
-//  4. A missing or malformed weekStart must give 400 as a problem detail. Check what
-//     ApiExceptionHandler (and the Spring class it extends) already does before adding code.
-//
-// Run just these tests with:  ./mvnw test -Dtest=StatsControllerTest
+import java.time.LocalDate;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/stats/weekly")
 public class StatsController {
+
+    private final StatsService statsService;
+
+    public StatsController(StatsService statsService) {
+        this.statsService = statsService;
+    }
+
+    @GetMapping
+    public WeeklyStatsResponse get(@RequestParam LocalDate weekStart) {
+        return statsService.weeklyStats(weekStart);
+    }
 }
