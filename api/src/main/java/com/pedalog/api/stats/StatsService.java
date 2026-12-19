@@ -3,7 +3,6 @@ package com.pedalog.api.stats;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -54,12 +53,12 @@ public class StatsService {
 
             if (!distanceByBike.containsKey(bikeId)) {
                 distanceByBike.put(
-                    bikeId, 
-                    new BikeDistance(bikeId, bikeName, rideDistanceKm));
+                        bikeId,
+                        new BikeDistance(bikeId, bikeName, rideDistanceKm));
             } else {
                 distanceByBike.put(
-                    bikeId, 
-                    new BikeDistance(bikeId, bikeName, distanceByBike.get(bikeId).distanceKm().add(rideDistanceKm)));
+                        bikeId,
+                        new BikeDistance(bikeId, bikeName, distanceByBike.get(bikeId).distanceKm().add(rideDistanceKm)));
             }
         }
         var rideCount = rides.size();
@@ -67,13 +66,13 @@ public class StatsService {
         bikeDistances.sort((a, b) -> b.distanceKm().compareTo(a.distanceKm()));
 
         return new WeeklyStatsResponse(
-            weekStart, 
-            weekEnd, 
-            totalDistanceKm, 
-            totalMovingTimeMinutes, 
-            totalElevationM, 
-            rideCount, 
-            longestRideSoFar, 
-            bikeDistances);
+                weekStart,
+                weekEnd,
+                totalDistanceKm,
+                totalMovingTimeMinutes,
+                totalElevationM,
+                rideCount,
+                longestRideSoFar,
+                bikeDistances);
     }
 }
