@@ -5,3 +5,26 @@
   padding: 1.5rem;
   font-family: system-ui, sans-serif;
 }
+
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 2rem;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 1.5rem;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: inherit;
+}
+
+nav a.active {
+  font-weight: 600;
+  text-decoration: underline;
+}
