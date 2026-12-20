@@ -1,0 +1,30 @@
+.picker {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.totals dt {
+  color: #666;
+  font-size: 0.85rem;
+}
+.totals dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.bar-cell {
+  width: 50%;
+}
+.bar {
+  display: block;
+  height: 0.6rem;
+  background: #2f6fde;
+  border-radius: 2px;
+}

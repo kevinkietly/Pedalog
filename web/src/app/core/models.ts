@@ -41,3 +41,33 @@ export interface RideRequest {
   notes?: string | null;
   bikeId: number;
 }
+
+/** WeeklyStatsResponse.LongestRide */
+export interface LongestRide {
+  id: number;
+  date: string;
+  distanceKm: number;
+}
+
+/** WeeklyStatsResponse.BikeDistance */
+export interface BikeDistance {
+  bikeId: number;
+  bikeName: string;
+  distanceKm: number;
+}
+
+/**
+ * WeeklyStatsResponse: totals for the seven days from weekStart to weekEnd, both included.
+ * An empty week has zero totals, no bikes and a null longestRide.
+ */
+export interface WeeklyStats {
+  weekStart: string;
+  weekEnd: string;
+  totalDistanceKm: number;
+  totalMovingTimeMinutes: number;
+  totalElevationM: number;
+  rideCount: number;
+  longestRide: LongestRide | null;
+  /** Longest distance first. */
+  distanceByBike: BikeDistance[];
+}
