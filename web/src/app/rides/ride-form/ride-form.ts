@@ -43,17 +43,6 @@ export class RideForm {
       value === undefined ? undefined : numberAttribute(value),
   });
 
-  // TODO(Kevin) 1. The form model. Build a FormGroup with one control per RideRequest field
-  //   (core/models.ts). Mirror the API's rules (api/.../ride/RideRequest.java) with Validators:
-  //   - date: required, not in the future. There's no built-in "not in the future" validator, so
-  //     write a small ValidatorFn. Hint: shared/week.ts has today(), and "YYYY-MM-DD" strings
-  //     compare correctly with < and >.
-  //   - distanceKm: required, greater than 0 (Validators.min(0.01) is close enough), at most two
-  //     decimals (Validators.pattern, or skip this one and let the API answer 400).
-  //   - movingTimeMinutes: required, at least 1. elevationGainM: required, at least 0.
-  //   - notes: optional, at most 1000 characters. bikeId: required.
-  //   Hint: inject(FormBuilder).nonNullable.group({...}) gives you typed controls. C# analogy:
-  //   the FormGroup is your view model, and the Validators are its data annotations.
   protected readonly form = inject(FormBuilder).nonNullable.group({
     date: [today(), [Validators.required, notInFuture]],
     distanceKm: [null as number | null, [Validators.required, Validators.min(0.01)]],
@@ -63,16 +52,11 @@ export class RideForm {
     bikeId: [null as number | null, Validators.required],
   })
 
-  // TODO(Kevin) 2. Page state as signals, like RideDetail: the bikes for the dropdown, a loading
-  //   flag, an error message, and a "saving" flag for the Save button.
   protected readonly bikes = signal<Bike[] | null>(null);
   protected readonly loading = signal(true);
   protected readonly error = signal<string | null>(null);
   protected readonly saving = signal(false);
 
-  // TODO(Kevin) 3. ngOnInit: load the bikes for the dropdown. In edit mode also load the ride and
-  //   copy its fields into the form (patchValue). Ride has extra fields (id, bikeName): does
-  //   patchValue mind? Hint: in create mode, default the date to today.
   ngOnInit(): void {
     this.load();
   }
@@ -111,12 +95,6 @@ export class RideForm {
     });
   }
 
-  // TODO(Kevin) 4. submit(): if the form is invalid, markAllAsTouched() so every error shows, and
-  //   stop. Otherwise build a RideRequest from getRawValue() and call create() or update()
-  //   depending on id(). On success, navigate to the ride's detail page (/rides/:id). On error,
-  //   show errorMessage(err) from core/api-error.ts and let the user try again.
-  //   Hint: what type does the <select> give you for bikeId? The test expects a number.
-  //   Look up [ngValue] versus [value] on <option>.
   protected submit(): void {
     const id = this.id();
     this.error.set(null);
@@ -138,8 +116,6 @@ export class RideForm {
       });
   }
 
-  // TODO(Kevin) 5. A small helper the template can call, such as showError('distanceKm'), so the
-  //   template doesn't repeat "control.invalid && (control.touched || submitted)" six times.
   protected showError(field: keyof typeof this.form.controls): boolean {
     return this.form.controls[field].invalid && this.form.controls[field].touched;
   }
