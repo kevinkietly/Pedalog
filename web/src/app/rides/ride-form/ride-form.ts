@@ -140,4 +140,7 @@ export class RideForm {
 
   // TODO(Kevin) 5. A small helper the template can call, such as showError('distanceKm'), so the
   //   template doesn't repeat "control.invalid && (control.touched || submitted)" six times.
+  protected showError(field: keyof typeof this.form.controls): boolean {
+    return this.form.controls[field].invalid && this.form.controls[field].touched;
+  }
 }

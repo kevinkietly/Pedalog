@@ -1,6 +1,79 @@
-<!--
-  TODO(Kevin): the form. Start with the heading ("New ride" or "Edit ride"), then one field at a
-  time: a <label>, the control with formControlName, and its data-testid="error-..." message
-  under an @if. See the contract at the top of ride-form.ts. ride-detail.html shows the loading
-  and error patterns this repo uses.
--->
+@if (id() !== undefined) {
+  <h2>Edit ride</h2>
+} @else {
+  <h2>New ride</h2>
+}
+
+@if (error(); as message) {
+  <p class="error" role="alert">{{ message }}</p>
+}
+
+@if (loading()) {
+  <p class="muted">Loading…</p>
+}
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label>
+    Date
+    <input type="date" formControlName="date" />
+  </label>
+  @if (showError('date')) {
+    <p class="error" data-testid="error-date">
+      @if (form.controls.date.hasError('future')) {
+        The date can't be in the future.
+      } @else {
+        Pick the date of the ride.
+      }
+    </p>
+  }
+
+  <label>
+    Distance (km)
+    <input type="number" step="0.01" min="0" formControlName="distanceKm" />
+  </label>
+  @if (showError('distanceKm')) {
+    <p class="error" data-testid="error-distanceKm">Enter a distance greater than 0.</p>
+  }
+
+  <label>
+    Moving time (minutes)
+    <input type="number" step="1" min="1" formControlName="movingTimeMinutes" />
+  </label>
+  @if (showError('movingTimeMinutes')) {
+    <p class="error" data-testid="error-movingTimeMinutes">Enter at least 1 minute.</p>
+  }
+
+  <label>
+    Elevation gain (m)
+    <input type="number" step="1" min="0" formControlName="elevationGainM" />
+  </label>
+  @if (showError('elevationGainM')) {
+    <p class="error" data-testid="error-elevationGainM">Enter 0 or more metres.</p>
+  }
+
+  <label>
+    Bike
+    <select formControlName="bikeId">
+      <option [ngValue]="null" disabled>Choose a bike</option>
+      @for (bike of bikes(); track bike.id) {
+        <option [ngValue]="bike.id">{{ bike.name }}</option>
+      }
+    </select>
+  </label>
+  @if (showError('bikeId')) {
+    <p class="error" data-testid="error-bikeId">Choose a bike.</p>
+  }
+
+  <label>
+    Notes (optional)
+    <textarea rows="3" formControlName="notes"></textarea>
+  </label>
+  @if (showError('notes')) {
+    <p class="error" data-testid="error-notes">Keep notes under 1,000 characters.</p>
+  }
+
+  <div class="actions">
+    <button type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save' }}</button>
+    <a routerLink="/rides">Cancel</a>
+  </div>
+</form>
