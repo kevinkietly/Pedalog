@@ -68,7 +68,7 @@ describe('RideList', () => {
     expect(rowDates(fixture)).toEqual(['/rides/3', '/rides/2', '/rides/1']);
     const firstRow = fixture.nativeElement.querySelector('[data-testid="ride-row"]') as HTMLElement;
     expect(firstRow.textContent).toContain('Test Gravel');
-    expect(firstRow.textContent).toContain('23.00 km');
+    expect(firstRow.textContent).toContain('23 km');
     expect(firstRow.textContent).toContain('1 h 3 min');
   });
 

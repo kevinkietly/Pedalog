@@ -41,7 +41,7 @@
               <a [routerLink]="['/rides', ride.id]">{{ ride.date | date: 'EEE d MMM y' }}</a>
             </td>
             <td>{{ ride.bikeName }}</td>
-            <td class="num">{{ ride.distanceKm | number: '1.2-2' }} km</td>
+            <td class="num">{{ ride.distanceKm | number: '1.0-2' }} km</td>
             <td class="num">{{ formatMinutes(ride.movingTimeMinutes) }}</td>
             <td class="num">{{ ride.elevationGainM | number }} m</td>
           </tr>

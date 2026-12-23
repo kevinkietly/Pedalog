@@ -83,7 +83,7 @@ describe('StatsPage', () => {
     const rows = fixture.nativeElement.querySelectorAll('[data-testid="bike-row"]');
     expect(rows.length).toBe(2);
     expect(rows[0].textContent).toContain('Test Gravel');
-    expect(rows[0].textContent).toContain('60.00 km');
+    expect(rows[0].textContent).toContain('60 km');
     expect(rows[1].textContent).toContain('Test Roadie');
   });
 
