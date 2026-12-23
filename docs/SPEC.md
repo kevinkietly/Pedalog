@@ -158,10 +158,10 @@ Nine milestones, one branch and pull request each, merged with CI green (from mi
 
 1. Project setup. Spec, repo, `api/` and `web/` generated, dev proxy, README skeleton, `.gitignore`. *(done, 1.5 h)*
 2. Bikes and Rides REST API: entities, repositories, services, DTOs, validation, problem-detail errors, synthetic seed data, tests. *(done, 3 h)*
-3. **Weekly stats endpoint and back-end tests**: Kevin writes `StatsController` and `StatsService`; JUnit/Mockito, `@WebMvcTest` and `@DataJpaTest` tests. *(this milestone, 3 h)*
-4. Angular shell, API services, ride list and detail pages with loading and error states. *(3 h)*
-5. Ride form, stats page and component tests: Kevin writes `RideFormComponent`. *(3 h)*
-6. PostgreSQL profile, Dockerfiles and Docker Compose. *(2 h, extra)*
+3. Weekly stats endpoint and back-end tests: Kevin writes `StatsController` and `StatsService`; JUnit/Mockito, `@WebMvcTest` and `@DataJpaTest` tests. *(done, 3 h)*
+4. Angular shell, API services, ride list and detail pages with loading and error states. *(done, 3 h)*
+5. Ride form, stats page and component tests: Kevin writes `RideFormComponent`. *(done, 3 h)*
+6. **PostgreSQL profile, Dockerfiles and Docker Compose.** *(this milestone, 2 h, extra)*
 7. GitHub Actions CI with both suites required before merge. *(1.5 h, extra)*
 8. Claude "summarize my week" endpoint, mocked client in tests, summary card on the stats page. *(3 h, extra)*
 9. README and demo: features, how to run, endpoint list, test commands, "Design decisions", demo GIF. *(1.5 h)*
@@ -200,7 +200,8 @@ Bump patch versions freely; move to a new Spring Boot or Angular minor only in i
 - Week start day: **Decided** (Dec 15, 2026, milestone 3): the API accepts any `weekStart` date and counts seven days from it, both ends included; the UI's week picker always sends a Monday.
 - Units: **Decided** (milestone 2): kilometres and metres only, moving time as whole minutes, no unit switching.
 - Claude model for summaries: **Open** (milestone 8). Proposal: the current Haiku model, with a low `max_tokens` cap.
-- Seed data: **Decided** (milestone 2): seed only under the `local` profile (the default), never under `docker` or in tests.
+- Seed data: **Decided** (milestone 2): seed only under the `local` profile (the default), never under `docker` or in tests. The Docker stack can opt in with `SPRING_PROFILES_ACTIVE=docker,local` (milestone 6).
+- PostgreSQL schema: **Proposed** (milestone 6): Hibernate `ddl-auto=update` creates and extends the tables. It never renames or drops anything, so a migration tool such as Flyway would be the next step if the schema starts changing.
 
 ### 9.3 Deleting a bike with rides
 
