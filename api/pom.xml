@@ -18,6 +18,7 @@
 
     <properties>
         <java.version>25</java.version>
+        <anthropic-java.version>3.27.0</anthropic-java.version>
     </properties>
 
     <dependencies>
@@ -36,6 +37,13 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Official Claude API client, used for the week summary. -->
+        <dependency>
+            <groupId>com.anthropic</groupId>
+            <artifactId>anthropic-java</artifactId>
+            <version>${anthropic-java.version}</version>
         </dependency>
 
         <dependency>
