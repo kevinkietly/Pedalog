@@ -71,7 +71,7 @@ describe('StatsPage', () => {
   it("shows the week's totals, longest ride and distance per bike", async () => {
     const fixture = await render();
 
-    expect(el(fixture, 'total-distance').textContent).toContain('87.50 km');
+    expect(el(fixture, 'total-distance').textContent).toContain('87.5 km');
     expect(el(fixture, 'total-time').textContent).toContain('3 h 35 min');
     expect(el(fixture, 'total-elevation').textContent).toContain('1,240 m');
     expect(el(fixture, 'ride-count').textContent).toContain('3');

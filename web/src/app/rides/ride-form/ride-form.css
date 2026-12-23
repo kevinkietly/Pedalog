@@ -1,11 +1,10 @@
 :host {
-  --accent: #1f6f54;
-  --accent-dark: #17543f;
   --border: #8a918e;
   --danger: #b00020;
 
   display: block;
   max-width: 40rem;
+  margin: 0 auto;
 }
 
 h2 {
@@ -100,35 +99,13 @@ textarea:focus-visible {
   gap: 1.25rem;
 }
 
-button {
+.actions .button {
   min-width: 7rem;
-  padding: 0.7rem 1.25rem;
-  border: 0;
-  border-radius: 6px;
-  background: var(--accent);
-  color: #fff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
 }
 
-button:hover:not(:disabled) {
-  background: var(--accent-dark);
-}
-
-button:focus-visible,
 .actions a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-.actions a {
-  color: var(--accent);
 }
 
 @media (max-width: 36rem) {

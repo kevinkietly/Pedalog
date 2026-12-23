@@ -1,5 +1,43 @@
 /* Global styles shared by every page. */
 
+@import '@fontsource/barlow-semi-condensed/latin-600.css';
+@import '@fontsource/barlow-semi-condensed/latin-700.css';
+
+:root {
+  --accent: #1f6f54;
+  --accent-dark: #17543f;
+  --accent-soft: #e1eee8;
+  --highlight: #b4532a;
+  --background: #f8f5ee;
+  --surface: #fff;
+  --line: #e2dccf;
+  --font-display: 'Barlow Semi Condensed', system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.button,
+.totals dd {
+  font-family: var(--font-display);
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+body {
+  background: var(--background);
+}
+
+a {
+  color: var(--accent);
+}
+
 table {
   border-collapse: collapse;
   width: 100%;
@@ -8,13 +46,24 @@ table {
 th,
 td {
   text-align: left;
-  padding: 0.4rem 0.6rem;
-  border-bottom: 1px solid #eee;
+  padding: 0.8rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: #666;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 td.num,
 th.num {
   text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .error {
@@ -23,4 +72,94 @@ th.num {
 
 .muted {
   color: #666;
+}
+
+/* Main action on a page; works on both <button> and <a>. */
+.button {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 0.7rem 1.25rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: 600 1.1rem / 1.2 var(--font-display);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* White panel that holds a page's content. */
+.card {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.card + .card {
+  margin-top: 1rem;
+}
+
+/* Page heading with its main action on the right. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.toolbar h2 {
+  margin: 0;
+}
+
+/* Row of large figures: <dl class="totals"> with a <div> per figure. */
+.totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.totals dt {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.totals dd {
+  margin: 0.15rem 0 0;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shown in place of a page's content when there is nothing to list. */
+.empty {
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.empty h3 {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.empty p {
+  margin: 0 0 1.5rem;
 }
