@@ -34,7 +34,7 @@ const busyWeek: WeeklyStats = {
 };
 
 describe('StatsPage', () => {
-  let statsService: { weekly: ReturnType<typeof vi.fn> };
+  let statsService: { weekly: ReturnType<typeof vi.fn>; summarize: ReturnType<typeof vi.fn> };
 
   async function render(): Promise<ComponentFixture<StatsPage>> {
     const fixture = TestBed.createComponent(StatsPage);
@@ -51,7 +51,7 @@ describe('StatsPage', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2026, 11, 17, 10, 0));
 
-    statsService = { weekly: vi.fn().mockReturnValue(of(busyWeek)) };
+    statsService = { weekly: vi.fn().mockReturnValue(of(busyWeek)), summarize: vi.fn() };
     TestBed.configureTestingModule({
       imports: [StatsPage],
       providers: [provideRouter([]), { provide: StatsService, useValue: statsService }],
@@ -94,6 +94,21 @@ describe('StatsPage', () => {
 
     expect(el(fixture, 'empty')).not.toBeNull();
     expect(el(fixture, 'total-distance')).toBeNull();
+    expect(el(fixture, 'summarize')).toBeNull();
+  });
+
+  it('offers a summary of the shown week, and only asks for it on click', async () => {
+    statsService.summarize.mockReturnValue(
+      of({ weekStart: '2026-12-14', weekEnd: '2026-12-20', summary: 'A synthetic summary.' }),
+    );
+    const fixture = await render();
+    expect(statsService.summarize).not.toHaveBeenCalled();
+
+    (el(fixture, 'summarize') as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    expect(statsService.summarize).toHaveBeenCalledWith('2026-12-14');
+    expect(el(fixture, 'summary').textContent).toContain('A synthetic summary.');
   });
 
   it('moves back and forward a week, but not past the current week', async () => {

@@ -71,3 +71,10 @@ export interface WeeklyStats {
   /** Longest distance first. */
   distanceByBike: BikeDistance[];
 }
+
+/** WeekSummaryResponse: a short text about the week, written by Claude and never stored. */
+export interface WeekSummary {
+  weekStart: string;
+  weekEnd: string;
+  summary: string;
+}

@@ -1,6 +1,6 @@
 # Pedalog: Specification
 
-Status: milestone 3 (weekly stats endpoint). Sections marked **Open** need a decision before the milestone that uses them.
+Status: milestone 8 (Claude week summary). Sections marked **Open** need a decision before the milestone that uses them.
 
 ## 1. Problem
 
@@ -115,8 +115,11 @@ Each request goes controller → service → repository. Controllers only map HT
 - `SummaryService` gets the week's stats from `StatsService`, adds the ride notes, and builds a short prompt.
 - It calls the Claude API through a small client interface, so tests and CI use a mock and never call the real API.
 - API key from an environment variable (`ANTHROPIC_API_KEY`); never committed and never sent to the browser.
-- A short timeout. On any error the endpoint returns a friendly fallback message with `503`, and the stats page still works.
-- A small, low-cost model. Model choice: **Open**, see 9.2.
+- A 15 second timeout per attempt, with one retry. On any error, or with no key set, the endpoint returns a friendly message with `503`, and the stats page still works. A refused or cut-off answer counts as an error.
+- An empty week returns a fixed message without calling Claude.
+- Ride notes are marked in the prompt as the rider's text, so the model treats them as information and not as instructions.
+- The endpoint has its own `SummaryController`, separate from `StatsController`. The UI calls it only when the button is clicked.
+- Returns `{ "weekStart", "weekEnd", "summary" }`. Model: Claude Haiku 5.5, see 9.2.
 
 ## 6. API sketch (milestones 2, 3 and 8)
 
@@ -147,7 +150,7 @@ Validation errors return `400` and unknown ids return `404`, both as problem det
 | Front end | Angular 22, TypeScript, standalone components, Angular Router, reactive forms, `HttpClient` |
 | Back-end tests | JUnit 5 and Mockito for services, `@WebMvcTest` for controllers, `@DataJpaTest` for repositories |
 | Front-end tests | Angular CLI's test runner with `TestBed` and mocked services, run headless in CI |
-| AI | Claude API from the back end (milestone 8) |
+| AI | Claude API from the back end through the official Java SDK, `anthropic-java` (milestone 8) |
 | Containers | Dockerfiles for the API and for the Angular build served by nginx; `docker-compose.yml` with Postgres, API and web (milestone 6) |
 | CI | GitHub Actions: `mvn verify` for the API; Angular tests (headless) and `ng build` for the web app (milestone 7) |
 | Repo layout | One public repo, `pedalog`, with `api/` and `web/` folders |
@@ -162,8 +165,8 @@ Nine milestones, one branch and pull request each, merged with CI green (from mi
 4. Angular shell, API services, ride list and detail pages with loading and error states. *(done, 3 h)*
 5. Ride form, stats page and component tests: Kevin writes `RideFormComponent`. *(done, 3 h)*
 6. PostgreSQL profile, Dockerfiles and Docker Compose. *(done, 2 h, extra)*
-7. **GitHub Actions CI with both suites required before merge.** *(this milestone, 1.5 h, extra)*
-8. Claude "summarize my week" endpoint, mocked client in tests, summary card on the stats page. *(3 h, extra)*
+7. GitHub Actions CI with both suites required before merge. *(done, 1.5 h, extra)*
+8. **Claude "summarize my week" endpoint, mocked client in tests, summary card on the stats page.** *(this milestone, 3 h, extra)*
 9. README and demo: features, how to run, endpoint list, test commands, "Design decisions", demo GIF. *(1.5 h)*
 
 Each milestone lands as small commits with passing tests, and nothing from a later milestone is built early.
@@ -199,7 +202,7 @@ Bump patch versions freely; move to a new Spring Boot or Angular minor only in i
 - Dev-time CORS vs proxy: **Decided** (milestone 1), Angular dev proxy (`web/proxy.conf.json`) forwards `/api` and `/actuator` to port 8080, matching ReminderEngine's one-origin setup. In Docker, nginx proxies `/api` to the API container.
 - Week start day: **Decided** (Dec 15, 2026, milestone 3): the API accepts any `weekStart` date and counts seven days from it, both ends included; the UI's week picker always sends a Monday.
 - Units: **Decided** (milestone 2): kilometres and metres only, moving time as whole minutes, no unit switching.
-- Claude model for summaries: **Open** (milestone 8). Proposal: the current Haiku model, with a low `max_tokens` cap.
+- Claude model for summaries: **Proposed** (milestone 8): Claude Haiku 5.5 (`claude-haiku-5-5`) at low effort, capped at 1,024 output tokens. `pedalog.summary.model` changes it.
 - Seed data: **Decided** (milestone 2): seed only under the `local` profile (the default), never in tests. **Proposed** (milestone 6): Docker Compose runs `docker,local`, so the demo has bikes to log rides with. It seeds only when there are no bikes, and `SPRING_PROFILES_ACTIVE=docker` turns it off.
 - PostgreSQL schema: **Proposed** (milestone 6): Hibernate `ddl-auto=update` creates and extends the tables. It never renames or drops anything, so a migration tool such as Flyway would be the next step if the schema starts changing.
 

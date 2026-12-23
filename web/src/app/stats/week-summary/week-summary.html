@@ -1,0 +1,25 @@
+<div class="heading">
+  <h3>Week in words</h3>
+  <button
+    type="button"
+    class="button"
+    data-testid="summarize"
+    [disabled]="loading()"
+    (click)="summarize()"
+  >
+    {{ summary() ? 'Summarize again' : 'Summarize my week' }}
+  </button>
+</div>
+
+<!-- Always on the page, so screen readers announce what appears in it. -->
+<div role="status">
+  @if (loading()) {
+    <p class="muted" data-testid="summary-loading">Claude is reading your week…</p>
+  } @else if (summary(); as text) {
+    <p data-testid="summary">{{ text }}</p>
+    <p class="muted note">Written by Claude, an AI, from this week's stats and ride notes.</p>
+  }
+</div>
+@if (error(); as message) {
+  <p class="error" role="alert">{{ message }}</p>
+}

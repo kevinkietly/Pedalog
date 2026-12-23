@@ -39,6 +39,13 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
         return problem;
     }
 
+    @ExceptionHandler(SummaryUnavailableException.class)
+    ProblemDetail handleSummaryUnavailable(SummaryUnavailableException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
+        problem.setTitle("Summary unavailable");
+        return problem;
+    }
+
     /** Bean Validation failures on a request body: 400 with one message per invalid field. */
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(
