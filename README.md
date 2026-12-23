@@ -33,13 +33,13 @@ docker compose up --build
 
 Open http://localhost:8081. The first build takes a few minutes. This starts PostgreSQL, then the API once the database is ready, then nginx, which serves the web app and passes `/api` to the API.
 
-The database starts empty, and the web app has no page for adding bikes yet. To start with the synthetic demo bikes and rides:
+The first start adds a few synthetic demo bikes and rides. Later starts leave your data alone as long as there is at least one bike. To start with an empty database instead, run this on a new database:
 
 ```bash
-SPRING_PROFILES_ACTIVE=docker,local docker compose up --build
+SPRING_PROFILES_ACTIVE=docker docker compose up --build
 ```
 
-Or add a bike through the API:
+The web app has no page for adding bikes yet, so add your own through the API:
 
 ```bash
 curl http://localhost:8081/api/bikes -H 'Content-Type: application/json' \

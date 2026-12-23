@@ -200,7 +200,7 @@ Bump patch versions freely; move to a new Spring Boot or Angular minor only in i
 - Week start day: **Decided** (Dec 15, 2026, milestone 3): the API accepts any `weekStart` date and counts seven days from it, both ends included; the UI's week picker always sends a Monday.
 - Units: **Decided** (milestone 2): kilometres and metres only, moving time as whole minutes, no unit switching.
 - Claude model for summaries: **Open** (milestone 8). Proposal: the current Haiku model, with a low `max_tokens` cap.
-- Seed data: **Decided** (milestone 2): seed only under the `local` profile (the default), never under `docker` or in tests. The Docker stack can opt in with `SPRING_PROFILES_ACTIVE=docker,local` (milestone 6).
+- Seed data: **Decided** (milestone 2): seed only under the `local` profile (the default), never in tests. **Proposed** (milestone 6): Docker Compose runs `docker,local`, so the demo has bikes to log rides with. It seeds only when there are no bikes, and `SPRING_PROFILES_ACTIVE=docker` turns it off.
 - PostgreSQL schema: **Proposed** (milestone 6): Hibernate `ddl-auto=update` creates and extends the tables. It never renames or drops anything, so a migration tool such as Flyway would be the next step if the schema starts changing.
 
 ### 9.3 Deleting a bike with rides

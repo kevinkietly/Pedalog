@@ -22,7 +22,8 @@ services:
   api:
     build: ./api
     environment:
-      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker}
+      # "local" adds the synthetic demo data when the database has no bikes.
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker,local}
       DB_HOST: db
       DB_PASSWORD: ${POSTGRES_PASSWORD:-pedalog}
       TZ: ${TZ:-UTC}
