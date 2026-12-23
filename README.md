@@ -6,13 +6,14 @@ A small cycling ride log. Riders record their bikes and rides and see weekly tot
 
 Pedalog is a portfolio project for learning Angular and Spring Boot, built in small, tested milestones with Claude Code as a coding assistant. All data in this repository is synthetic.
 
-> Status: milestone 7 of 9 (GitHub Actions CI). See [docs/SPEC.md](docs/SPEC.md) for the full specification and milestone plan.
+> Status: milestone 8 of 9 ("Summarize my week" with the Claude API). See [docs/SPEC.md](docs/SPEC.md) for the full specification and milestone plan.
 
 ## Stack
 
 | Part | Technology |
 |---|---|
 | Back end (`api/`) | Java 25, Spring Boot 4.1.3, Spring Web MVC, Spring Data JPA (Hibernate), Bean Validation, Actuator, Maven |
+| AI | Claude API (Haiku 5.5) through the official Java SDK, called only by the back end |
 | Database | PostgreSQL 18 in Docker; H2 in memory for local runs and tests |
 | Containers | Docker Compose: PostgreSQL, the API, and the Angular build served by nginx |
 | Front end (`web/`) | Angular 22, TypeScript, standalone components, Angular Router |
@@ -70,6 +71,20 @@ npm start
 
 Open http://localhost:4200. The Angular dev server proxies `/api` and `/actuator` to the API (see `web/proxy.conf.json`), so the browser talks to one origin and the API needs no CORS setup. A quick check that both are wired up: http://localhost:4200/actuator/health should return `{"status":"UP"}`.
 
+## Summarize my week (optional)
+
+The stats page can ask Claude for a short summary of the week. This needs an API key from the [Claude Console](https://platform.claude.com), and each summary is a paid API call that costs a fraction of a cent. Without a key everything else works, and the summary card says it is not set up.
+
+- **Docker:** put `ANTHROPIC_API_KEY=...` in `.env`, then run `docker compose up --build` again.
+- **Local:** set the variable in the terminal that starts the API. This way the key is not saved in your shell history:
+
+  ```bash
+  read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY   # paste the key, press Enter
+  cd api && ./mvnw spring-boot:run
+  ```
+
+The API sends Claude the week's totals and each ride's date, numbers, bike name and notes. Summaries are not stored. The tests use a fake client and never call the real API.
+
 ## Tests
 
 ```bash
@@ -96,6 +111,6 @@ docs/   Specification and milestone plan
 4. Angular shell, ride list and detail pages
 5. Ride form, stats page and component tests
 6. PostgreSQL profile and Docker Compose
-7. GitHub Actions CI *(this milestone)*
-8. "Summarize my week" with the Claude API
+7. GitHub Actions CI
+8. "Summarize my week" with the Claude API *(this milestone)*
 9. README and demo
