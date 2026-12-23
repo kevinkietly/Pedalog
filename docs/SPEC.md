@@ -1,6 +1,6 @@
 # Pedalog: Specification
 
-Status: milestone 8 (Claude week summary). Sections marked **Open** need a decision before the milestone that uses them.
+Status: all nine milestones done. Sections marked **Open** need a decision before the milestone that uses them.
 
 ## 1. Problem
 
@@ -166,8 +166,8 @@ Nine milestones, one branch and pull request each, merged with CI green (from mi
 5. Ride form, stats page and component tests: Kevin writes `RideFormComponent`. *(done, 3 h)*
 6. PostgreSQL profile, Dockerfiles and Docker Compose. *(done, 2 h, extra)*
 7. GitHub Actions CI with both suites required before merge. *(done, 1.5 h, extra)*
-8. **Claude "summarize my week" endpoint, mocked client in tests, summary card on the stats page.** *(this milestone, 3 h, extra)*
-9. README and demo: features, how to run, endpoint list, test commands, "Design decisions", demo GIF. *(1.5 h)*
+8. Claude "summarize my week" endpoint, mocked client in tests, summary card on the stats page. *(done, 3 h, extra)*
+9. README and demo: features, how to run, endpoint list, test commands, "Design decisions", demo GIF. *(done, 1.5 h)*
 
 Each milestone lands as small commits with passing tests, and nothing from a later milestone is built early.
 
