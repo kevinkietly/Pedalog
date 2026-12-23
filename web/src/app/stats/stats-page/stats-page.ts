@@ -7,6 +7,7 @@ import { WeeklyStats } from '../../core/models';
 import { StatsService } from '../../core/stats.service';
 import { formatMinutes } from '../../shared/format';
 import { addDays, mondayOf, today } from '../../shared/week';
+import { WeekSummaryCard } from '../week-summary/week-summary';
 
 /**
  * /stats: one week's totals. The week picker always sends a Monday (spec 9.2): the arrows move a
@@ -14,7 +15,7 @@ import { addDays, mondayOf, today } from '../../shared/week';
  */
 @Component({
   selector: 'app-stats-page',
-  imports: [RouterLink, DatePipe, DecimalPipe],
+  imports: [RouterLink, DatePipe, DecimalPipe, WeekSummaryCard],
   templateUrl: './stats-page.html',
   styleUrl: './stats-page.css',
 })
