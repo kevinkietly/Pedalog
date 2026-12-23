@@ -84,6 +84,8 @@ Open http://localhost:4200. The Angular dev server proxies `/api` and `/actuator
 
 The stats page can ask Claude for a short summary of the week. This needs an API key from the [Claude Console](https://platform.claude.com), and each summary is a paid API call that costs a fraction of a cent. Without a key everything else works, and the summary card says it is not set up.
 
+![Clicking Summarize my week on the stats page, and Claude's paragraph about three synthetic rides appearing a few seconds later](docs/images/ai-summary.gif)
+
 - **Docker:** put `ANTHROPIC_API_KEY=...` in `.env`, then run `docker compose up --build` again.
 - **Local:** set the variable in the terminal that starts the API. This way the key is not saved in your shell history:
 
