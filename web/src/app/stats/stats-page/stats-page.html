@@ -1,0 +1,84 @@
+<h2>Weekly stats</h2>
+
+<div class="picker">
+  <button type="button" data-testid="previous-week" (click)="previousWeek()">← Previous</button>
+  <label>
+    Week of
+    <input
+      type="date"
+      data-testid="week-date"
+      [value]="weekStart()"
+      [max]="today()"
+      (change)="pickDate($any($event.target).value)"
+    />
+  </label>
+  <button type="button" data-testid="next-week" [disabled]="isCurrentWeek()" (click)="nextWeek()">
+    Next →
+  </button>
+</div>
+<p class="muted" data-testid="week-range">
+  {{ weekStart() | date: 'EEE d MMM' }} – {{ weekEnd() | date: 'EEE d MMM y' }}
+</p>
+
+@if (loading()) {
+  <p class="muted" data-testid="loading">Loading stats…</p>
+} @else if (error(); as message) {
+  <p class="error" role="alert">{{ message }}</p>
+  <button type="button" (click)="load()">Try again</button>
+} @else if (stats(); as stats) {
+  @if (stats.rideCount === 0) {
+    <div class="card empty" data-testid="empty">
+      <img src="favicon.svg" alt="" width="56" height="56" />
+      <h3>No rides this week</h3>
+      <p class="muted">Log a ride to see its totals here.</p>
+      <a class="button" routerLink="/rides/new"><span aria-hidden="true">+</span> New ride</a>
+    </div>
+  } @else {
+    <div class="card">
+      <dl class="totals">
+        <div>
+          <dt>Distance</dt>
+          <dd data-testid="total-distance">{{ stats.totalDistanceKm | number: '1.0-2' }} km</dd>
+        </div>
+        <div>
+          <dt>Moving time</dt>
+          <dd data-testid="total-time">{{ formatMinutes(stats.totalMovingTimeMinutes) }}</dd>
+        </div>
+        <div>
+          <dt>Elevation</dt>
+          <dd data-testid="total-elevation">{{ stats.totalElevationM | number }} m</dd>
+        </div>
+        <div>
+          <dt>Rides</dt>
+          <dd data-testid="ride-count">{{ stats.rideCount }}</dd>
+        </div>
+      </dl>
+
+      @if (stats.longestRide; as longest) {
+        <p class="longest" data-testid="longest-ride">
+          Longest ride:
+          <a [routerLink]="['/rides', longest.id]">
+            {{ longest.distanceKm | number: '1.0-2' }} km on {{ longest.date | date: 'EEE d MMM' }}
+          </a>
+        </p>
+      }
+    </div>
+
+    <div class="card">
+      <h3>Distance by bike</h3>
+      <table>
+        <tbody>
+          @for (bike of stats.distanceByBike; track bike.bikeId) {
+            <tr data-testid="bike-row">
+              <td>{{ bike.bikeName }}</td>
+              <td class="bar-cell">
+                <span class="bar" [style.width]="barWidth(bike.distanceKm)"></span>
+              </td>
+              <td class="num">{{ bike.distanceKm | number: '1.0-2' }} km</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+}

@@ -1,42 +1,52 @@
 <div class="toolbar">
   <h2>Rides</h2>
-  <a routerLink="/rides/new">New ride</a>
+  <!-- The empty state below has its own button. -->
+  @if (loading() || error() || rides().length > 0) {
+    <a class="button" routerLink="/rides/new"><span aria-hidden="true">+</span> New ride</a>
+  }
 </div>
 
 @if (loading()) {
   <p class="muted" data-testid="loading">Loading rides…</p>
 } @else if (error(); as message) {
   <p class="error" role="alert">{{ message }}</p>
-  <button type="button" (click)="load()">Try again</button>
+  <button type="button" class="button" (click)="load()">Try again</button>
 } @else if (rides().length === 0) {
-  <p data-testid="empty">No rides yet. <a routerLink="/rides/new">Log your first ride.</a></p>
+  <div class="card empty" data-testid="empty">
+    <img src="favicon.svg" alt="" width="56" height="56" />
+    <h3>No rides yet</h3>
+    <p class="muted">Log your first ride to start tracking your distance, time and climbing.</p>
+    <a class="button" routerLink="/rides/new"><span aria-hidden="true">+</span> New ride</a>
+  </div>
 } @else {
-  <table>
-    <thead>
-      <tr>
-        <th [attr.aria-sort]="sortDirection() === 'desc' ? 'descending' : 'ascending'">
-          <button type="button" class="sort" data-testid="sort-date" (click)="toggleSort()">
-            Date {{ sortDirection() === 'desc' ? '▼' : '▲' }}
-          </button>
-        </th>
-        <th>Bike</th>
-        <th class="num">Distance</th>
-        <th class="num">Moving time</th>
-        <th class="num">Elevation</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (ride of sortedRides(); track ride.id) {
-        <tr data-testid="ride-row">
-          <td>
-            <a [routerLink]="['/rides', ride.id]">{{ ride.date | date: 'EEE d MMM y' }}</a>
-          </td>
-          <td>{{ ride.bikeName }}</td>
-          <td class="num">{{ ride.distanceKm | number: '1.2-2' }} km</td>
-          <td class="num">{{ formatMinutes(ride.movingTimeMinutes) }}</td>
-          <td class="num">{{ ride.elevationGainM | number }} m</td>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th [attr.aria-sort]="sortDirection() === 'desc' ? 'descending' : 'ascending'">
+            <button type="button" class="sort" data-testid="sort-date" (click)="toggleSort()">
+              Date <span class="arrow">{{ sortDirection() === 'desc' ? '▼' : '▲' }}</span>
+            </button>
+          </th>
+          <th>Bike</th>
+          <th class="num">Distance</th>
+          <th class="num">Moving time</th>
+          <th class="num">Elevation</th>
         </tr>
-      }
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        @for (ride of sortedRides(); track ride.id) {
+          <tr data-testid="ride-row">
+            <td>
+              <a [routerLink]="['/rides', ride.id]">{{ ride.date | date: 'EEE d MMM y' }}</a>
+            </td>
+            <td>{{ ride.bikeName }}</td>
+            <td class="num">{{ ride.distanceKm | number: '1.0-2' }} km</td>
+            <td class="num">{{ formatMinutes(ride.movingTimeMinutes) }}</td>
+            <td class="num">{{ ride.elevationGainM | number }} m</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 }

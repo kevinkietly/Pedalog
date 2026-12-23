@@ -1,13 +1,41 @@
-.toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+.card:not(.empty) {
+  padding: 0.5rem;
+  overflow-x: auto;
 }
+
 button.sort {
   font: inherit;
-  font-weight: 600;
+  color: inherit;
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
+}
+
+.arrow {
+  color: var(--highlight);
+}
+
+/* The date link covers its whole row, so clicking anywhere on the row opens the ride. */
+tbody tr {
+  position: relative;
+}
+
+tbody tr:hover {
+  background: var(--background);
+}
+
+td a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+td a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+tr:hover a {
+  text-decoration: underline;
 }

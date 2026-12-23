@@ -1,0 +1,112 @@
+@if (id() !== undefined) {
+  <h2>Edit ride</h2>
+} @else {
+  <h2>New ride</h2>
+}
+
+@if (error(); as message) {
+  <p class="error banner" role="alert">{{ message }}</p>
+}
+
+@if (loading()) {
+  <p class="muted">Loading…</p>
+}
+
+<form class="card" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="field">
+    <label for="date">Date</label>
+    <input id="date" type="date" formControlName="date" aria-describedby="date-error" />
+    @if (showError('date')) {
+      <p class="error" id="date-error" data-testid="error-date">
+        @if (form.controls.date.hasError('future')) {
+          The date can't be in the future.
+        } @else {
+          Pick the date of the ride.
+        }
+      </p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="bike">Bike</label>
+    <select id="bike" formControlName="bikeId" aria-describedby="bike-error">
+      <option [ngValue]="null" disabled>Choose a bike</option>
+      @for (bike of bikes(); track bike.id) {
+        <option [ngValue]="bike.id">{{ bike.name }}</option>
+      }
+    </select>
+    @if (showError('bikeId')) {
+      <p class="error" id="bike-error" data-testid="error-bikeId">Choose a bike.</p>
+    }
+  </div>
+
+  <div class="metrics">
+    <div class="field">
+      <label for="distance">Distance <span class="unit">(km)</span></label>
+      <input
+        id="distance"
+        type="number"
+        step="0.01"
+        min="0"
+        formControlName="distanceKm"
+        aria-describedby="distance-error"
+      />
+      @if (showError('distanceKm')) {
+        <p class="error" id="distance-error" data-testid="error-distanceKm">
+          Enter a distance greater than 0.
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="moving-time">Moving time <span class="unit">(minutes)</span></label>
+      <input
+        id="moving-time"
+        type="number"
+        step="1"
+        min="1"
+        formControlName="movingTimeMinutes"
+        aria-describedby="moving-time-error"
+      />
+      @if (showError('movingTimeMinutes')) {
+        <p class="error" id="moving-time-error" data-testid="error-movingTimeMinutes">
+          Enter at least 1 minute.
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="elevation">Elevation gain <span class="unit">(m)</span></label>
+      <input
+        id="elevation"
+        type="number"
+        step="1"
+        min="0"
+        formControlName="elevationGainM"
+        aria-describedby="elevation-error"
+      />
+      @if (showError('elevationGainM')) {
+        <p class="error" id="elevation-error" data-testid="error-elevationGainM">
+          Enter 0 or more metres.
+        </p>
+      }
+    </div>
+  </div>
+
+  <div class="field wide">
+    <label for="notes">Notes <span class="unit">(optional)</span></label>
+    <textarea id="notes" rows="4" formControlName="notes" aria-describedby="notes-error"></textarea>
+    @if (showError('notes')) {
+      <p class="error" id="notes-error" data-testid="error-notes">
+        Keep notes under 1,000 characters.
+      </p>
+    }
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="button" [disabled]="saving()">
+      {{ saving() ? 'Saving…' : 'Save' }}
+    </button>
+    <a routerLink="/rides">Cancel</a>
+  </div>
+</form>

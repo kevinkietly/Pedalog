@@ -54,7 +54,7 @@ describe('RideDetail', () => {
 
     expect(text(fixture, 'loading')).toBeUndefined();
     expect(text(fixture, 'bike')).toBe('Test Roadie');
-    expect(text(fixture, 'distance')).toBe('42.50 km');
+    expect(text(fixture, 'distance')).toBe('42.5 km');
     expect(text(fixture, 'time')).toBe('1 h 35 min');
     expect(text(fixture, 'elevation')).toBe('1,410 m');
     expect(text(fixture, 'notes')).toBe('Synthetic hill loop');
