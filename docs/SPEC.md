@@ -161,8 +161,8 @@ Nine milestones, one branch and pull request each, merged with CI green (from mi
 3. Weekly stats endpoint and back-end tests: Kevin writes `StatsController` and `StatsService`; JUnit/Mockito, `@WebMvcTest` and `@DataJpaTest` tests. *(done, 3 h)*
 4. Angular shell, API services, ride list and detail pages with loading and error states. *(done, 3 h)*
 5. Ride form, stats page and component tests: Kevin writes `RideFormComponent`. *(done, 3 h)*
-6. **PostgreSQL profile, Dockerfiles and Docker Compose.** *(this milestone, 2 h, extra)*
-7. GitHub Actions CI with both suites required before merge. *(1.5 h, extra)*
+6. PostgreSQL profile, Dockerfiles and Docker Compose. *(done, 2 h, extra)*
+7. **GitHub Actions CI with both suites required before merge.** *(this milestone, 1.5 h, extra)*
 8. Claude "summarize my week" endpoint, mocked client in tests, summary card on the stats page. *(3 h, extra)*
 9. README and demo: features, how to run, endpoint list, test commands, "Design decisions", demo GIF. *(1.5 h)*
 

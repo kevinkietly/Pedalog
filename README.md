@@ -1,10 +1,12 @@
 # Pedalog
 
+[![CI](https://github.com/kevinkietly/pedalog/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kevinkietly/pedalog/actions/workflows/ci.yml)
+
 A small cycling ride log. Riders record their bikes and rides and see weekly totals: distance, moving time, elevation, ride count, longest ride and distance per bike, with an optional AI summary of the week.
 
 Pedalog is a portfolio project for learning Angular and Spring Boot, built in small, tested milestones with Claude Code as a coding assistant. All data in this repository is synthetic.
 
-> Status: milestone 6 of 9 (PostgreSQL and Docker Compose). See [docs/SPEC.md](docs/SPEC.md) for the full specification and milestone plan.
+> Status: milestone 7 of 9 (GitHub Actions CI). See [docs/SPEC.md](docs/SPEC.md) for the full specification and milestone plan.
 
 ## Stack
 
@@ -15,6 +17,7 @@ Pedalog is a portfolio project for learning Angular and Spring Boot, built in sm
 | Containers | Docker Compose: PostgreSQL, the API, and the Angular build served by nginx |
 | Front end (`web/`) | Angular 22, TypeScript, standalone components, Angular Router |
 | Tests | JUnit 5, Mockito and Spring Boot test slices (API); Vitest with Angular `TestBed` (web) |
+| CI | GitHub Actions |
 
 ## Prerequisites
 
@@ -75,6 +78,8 @@ cd web && npm test -- --watch=false   # web tests, headless
 cd web && npm run build          # production build
 ```
 
+GitHub Actions runs the same three commands on every pull request and on `main` (see [.github/workflows/ci.yml](.github/workflows/ci.yml)).
+
 ## Project layout
 
 ```
@@ -90,7 +95,7 @@ docs/   Specification and milestone plan
 3. Weekly stats endpoint and back-end tests
 4. Angular shell, ride list and detail pages
 5. Ride form, stats page and component tests
-6. PostgreSQL profile and Docker Compose *(this milestone)*
-7. GitHub Actions CI
+6. PostgreSQL profile and Docker Compose
+7. GitHub Actions CI *(this milestone)*
 8. "Summarize my week" with the Claude API
 9. README and demo
