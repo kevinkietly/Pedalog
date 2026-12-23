@@ -4,14 +4,15 @@ A small cycling ride log. Riders record their bikes and rides and see weekly tot
 
 Pedalog is a portfolio project for learning Angular and Spring Boot, built in small, tested milestones with Claude Code as a coding assistant. All data in this repository is synthetic.
 
-> Status: milestone 5 of 9 (ride form, weekly stats page and component tests). See [docs/SPEC.md](docs/SPEC.md) for the full specification and milestone plan.
+> Status: milestone 6 of 9 (PostgreSQL and Docker Compose). See [docs/SPEC.md](docs/SPEC.md) for the full specification and milestone plan.
 
 ## Stack
 
 | Part | Technology |
 |---|---|
 | Back end (`api/`) | Java 25, Spring Boot 4.1.3, Spring Web MVC, Spring Data JPA (Hibernate), Bean Validation, Actuator, Maven |
-| Database | H2 in memory for local runs and tests; PostgreSQL planned for the Docker profile |
+| Database | PostgreSQL 18 in Docker; H2 in memory for local runs and tests |
+| Containers | Docker Compose: PostgreSQL, the API, and the Angular build served by nginx |
 | Front end (`web/`) | Angular 22, TypeScript, standalone components, Angular Router |
 | Tests | JUnit 5, Mockito and Spring Boot test slices (API); Vitest with Angular `TestBed` (web) |
 
@@ -22,7 +23,32 @@ Pedalog is a portfolio project for learning Angular and Spring Boot, built in sm
 
 Maven comes with the project through the wrapper (`./mvnw`), so it does not need to be installed.
 
-## Run locally
+To run everything in Docker instead, you only need Docker with Compose, such as Docker Desktop.
+
+## Run with Docker
+
+```bash
+docker compose up --build
+```
+
+Open http://localhost:8081. The first build takes a few minutes. This starts PostgreSQL, then the API once the database is ready, then nginx, which serves the web app and passes `/api` to the API.
+
+The first start adds a few synthetic demo bikes and rides. Later starts leave your data alone as long as there is at least one bike. To start with an empty database instead, run this on a new database:
+
+```bash
+SPRING_PROFILES_ACTIVE=docker docker compose up --build
+```
+
+The web app has no page for adding bikes yet, so add your own through the API:
+
+```bash
+curl http://localhost:8081/api/bikes -H 'Content-Type: application/json' \
+  -d '{"name": "My synthetic bike", "type": "ROAD"}'
+```
+
+`docker compose down` stops the app and keeps the data. `docker compose down -v` also deletes the data. To change the password, port or time zone, copy `.env.example` to `.env` and edit it.
+
+## Run locally without Docker
 
 Start the API (port 8080). With no profile set it runs as `local`: in-memory H2 seeded with a few synthetic bikes and rides.
 
@@ -63,8 +89,8 @@ docs/   Specification and milestone plan
 2. Bikes and Rides REST API
 3. Weekly stats endpoint and back-end tests
 4. Angular shell, ride list and detail pages
-5. Ride form, stats page and component tests *(this milestone)*
-6. PostgreSQL profile and Docker Compose
+5. Ride form, stats page and component tests
+6. PostgreSQL profile and Docker Compose *(this milestone)*
 7. GitHub Actions CI
 8. "Summarize my week" with the Claude API
 9. README and demo

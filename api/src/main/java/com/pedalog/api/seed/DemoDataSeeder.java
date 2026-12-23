@@ -19,9 +19,9 @@ import com.pedalog.api.ride.Ride;
 import com.pedalog.api.ride.RideRepository;
 
 /**
- * Seeds a few synthetic bikes and rides for the demo. Runs only under the {@code local} profile,
- * which is the default profile (see application.properties), so never under {@code docker} or in
- * tests. Ride dates are relative to today, so the current and previous weeks always have data.
+ * Seeds a few synthetic bikes and rides for the demo, if there are no bikes yet. Runs only under
+ * the {@code local} profile: the default profile (see application.properties), and also switched on
+ * in docker-compose.yml. Never runs in tests or under {@code docker} alone. Ride dates are relative to today, so the current and previous weeks always have data.
  */
 @Component
 @Profile("local")

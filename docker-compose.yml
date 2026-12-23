@@ -1,0 +1,50 @@
+# The whole app: docker compose up --build, then open http://localhost:8081
+# Every setting has a default. To change one, copy .env.example to .env.
+name: pedalog
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: pedalog
+      POSTGRES_USER: pedalog
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pedalog}
+    volumes:
+      # From version 18 the volume goes here, not in /var/lib/postgresql/data.
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # Over TCP on purpose: during first-time setup PostgreSQL only answers on its local socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "pedalog", "-d", "pedalog"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./api
+    environment:
+      # "local" adds the synthetic demo data when the database has no bikes.
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-docker,local}
+      DB_HOST: db
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-pedalog}
+      TZ: ${TZ:-UTC}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 60s
+
+  web:
+    build: ./web
+    ports:
+      # Only this computer can connect. The database and the API are not published at all.
+      - "127.0.0.1:${WEB_PORT:-8081}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  db-data:
